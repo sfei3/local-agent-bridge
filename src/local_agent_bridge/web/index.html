@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="bridge-token" content="__SESSION_TOKEN__">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bridge · 调用控制台</title>
+  <link rel="stylesheet" href="/console.css">
+  <script src="/console.js" defer></script>
+</head>
+<body>
+  <header><div class="bar"><div class="brand"><span class="mark" aria-hidden="true"></span>Bridge</div><span class="bar-label">本地控制台 · <span id="port"></span></span><a href="#history">调用记录 ↓</a></div></header>
+  <main>
+    <section class="intro"><div><div class="eyebrow">LOCAL AGENT BRIDGE</div><h1>调用控制台</h1></div>
+      <div class="connection"><span id="health" role="status">等待检查</span><button id="diagnose" class="quiet">检查连接</button></div>
+    </section>
+    <p id="diagnostic" class="message" hidden></p>
+    <p id="error" role="alert" class="message error" hidden></p>
+    <section class="metrics" aria-label="最近 200 条已结束调用的统计">
+      <div><span>已记录调用</span><strong id="count">—</strong><small>最近 200 条</small></div>
+      <div><span>成功率</span><strong id="rate">—</strong><small id="success-count">等待记录</small></div>
+      <div><span>平均耗时</span><strong id="duration">—</strong><small>有耗时的调用</small></div>
+    </section>
+    <div class="panes">
+      <section class="card"><div class="card-head"><h2>新建调用</h2><span class="tag">Codex CLI</span></div>
+        <form id="run-form">
+          <label for="model">模型</label><select id="model"><option value="">CLI 默认模型</option><option value="@custom">自定义模型 ID…</option></select>
+          <div id="custom-field" hidden><label for="custom">模型 ID</label><input id="custom" maxlength="128" autocomplete="off" pattern="[A-Za-z0-9][A-Za-z0-9._\-]{0,127}"></div>
+          <label for="prompt">提示词</label><textarea id="prompt" required maxlength="8000" rows="4" placeholder="输入要交给模型的任务…"></textarea>
+          <label class="check"><input id="research" type="checkbox"> 启用网页搜索</label>
+          <div class="actions"><span>使用 ChatGPT 订阅额度</span><button id="submit" class="primary" type="submit">运行调用 →</button></div>
+        </form>
+      </section>
+      <section class="card output-card"><div class="card-head"><h2>调用结果</h2><span class="tag" id="run-status" role="status">待运行</span></div>
+        <div id="empty-output"><span class="terminal" aria-hidden="true">›_</span><p>运行后，回答会显示在这里。</p></div>
+        <div id="result" hidden><p id="result-meta" class="meta"></p><button id="cancel-run" type="button" hidden>取消本次调用</button><progress id="time-budget" max="300" value="0" hidden></progress><pre id="output"></pre></div>
+      </section>
+    </div>
+    <details class="card"><summary>本次会话的调用结果</summary><p>保留最近 16 次输出，每次最多 150,000 字符。重启后仍可查看使用记录。</p><select aria-label="选取结果" id="saved-results"></select><pre id="saved-output"></pre></details><section class="card history" id="history"><div class="card-head"><h2>调用记录</h2><label class="sr" for="filter">按结果筛选</label><select id="filter"><option value="all">全部状态</option><option value="ok">仅成功</option><option value="failed">仅失败</option></select></div>
+      <div class="table-scroll"><table><thead><tr><th>完成时间</th><th>来源应用</th><th>模型选择</th><th>结果</th><th>耗时</th><th>Token 入 / 出</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p id="empty-history">等待第一条调用记录。</p>
+    </section>
+  </main>
+</body>
+</html>
